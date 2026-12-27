@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI وکیل — قانونی رہنمائی | AI Wakeel — Legal Guidance</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --navy:#1e293b;--navy2:#334155;--gold:#b45309;--gold-light:#fef3c7;
+    --green:#15803d;--green-light:#dcfce7;--red:#b91c1c;--red-light:#fee2e2;
+    --ink:#1c1917;--muted:#57534e;--line:#e7e5e4;--bg:#faf9f7;--card:#ffffff;--radius:14px;
+  }
+  body{font-family:"Noto Nastaliq Urdu","Urdu Typesetting",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:2}
+  html[dir="ltr"] body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Nastaliq Urdu",sans-serif;line-height:1.55}
+  header{background:linear-gradient(135deg,#0f172a,#1e293b 55%,#334155);color:#fff;padding:28px 18px 24px;text-align:center}
+  header .logo{font-size:2.4rem;line-height:1}
+  header h1{font-size:1.9rem;margin:6px 0 2px}
+  header .tag{opacity:.92;font-size:1rem}
+  .lang-toggle{margin-top:14px;display:inline-flex;border:1.5px solid rgba(255,255,255,.5);border-radius:999px;overflow:hidden}
+  .lang-toggle button{background:transparent;color:#fff;border:none;cursor:pointer;padding:7px 20px;font-size:.95rem;font-weight:700;font-family:inherit}
+  .lang-toggle button.active{background:#f59e0b;color:#1c1917}
+  .wrap{max-width:980px;margin:0 auto;padding:18px 14px 48px}
+  .disclaimer{background:var(--red-light);border:1.5px solid #fca5a5;border-radius:12px;padding:14px 16px;margin-bottom:16px;font-size:.98rem}
+  .disclaimer b{color:var(--red)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+  .card h2{font-size:1.15rem;margin-bottom:4px;color:var(--navy)}
+  .card .sub{color:var(--muted);font-size:.92rem;margin-bottom:14px}
+  .cats{display:grid;grid-template-columns:1fr;gap:12px}
+  @media(min-width:640px){.cats{grid-template-columns:1fr 1fr}}
+  @media(min-width:900px){.cats{grid-template-columns:1fr 1fr 1fr}}
+  .cat{border:1.5px solid var(--line);border-radius:12px;padding:16px;cursor:pointer;background:#fff;text-align:start;font-family:inherit;width:100%}
+  .cat:hover{border-color:#f59e0b;background:#fffbeb}
+  .cat.selected{border-color:var(--gold);background:var(--gold-light);box-shadow:0 0 0 2px #fcd34d inset}
+  .cat .icon{font-size:1.9rem;line-height:1.3}
+  .cat .title{font-weight:800;font-size:1.05rem;color:var(--navy)}
+  .cat .desc{color:var(--muted);font-size:.88rem}
+  .detail{display:none}
+  .detail.show{display:block}
+  .detail h2{font-size:1.3rem}
+  .detail h3{font-size:1.02rem;color:var(--gold);margin:18px 0 6px}
+  .detail ol,.detail ul{padding-inline-start:22px}
+  .detail li{margin-bottom:4px}
+  .where{background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:12px 14px;margin-top:6px}
+  .where b{color:#1e3a5f}
+  .tip{background:var(--green-light);border:1px solid #86efac;border-radius:10px;padding:12px 14px;margin-top:14px}
+  .check-item{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px dashed var(--line)}
+  .check-item:last-child{border-bottom:none}
+  .check-item input{width:20px;height:20px;margin-top:7px;flex:none;accent-color:var(--green)}
+  .check-item label{cursor:pointer;flex:1}
+  .check-item.done label{text-decoration:line-through;color:var(--muted)}
+  .progress{height:10px;background:#e7e5e4;border-radius:999px;overflow:hidden;margin:10px 0 4px}
+  .progress>div{height:100%;background:var(--green);width:0;transition:width .25s}
+  .btn{display:inline-block;border:none;cursor:pointer;font-size:.95rem;font-weight:700;padding:11px 18px;border-radius:10px;transition:opacity .15s;font-family:inherit}
+  .btn:hover{opacity:.88}
+  .btn-navy{background:var(--navy);color:#fff}
+  .btn-outline{background:#fff;color:var(--navy);border:1.5px solid var(--navy2)}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  footer{text-align:center;color:var(--muted);font-size:.88rem;padding:10px 14px 34px}
+  @media print{
+    header .lang-toggle,.cats-card,.actions,footer{display:none}
+    .card{box-shadow:none;border:none}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">⚖️</div>
+  <h1 id="appTitle">AI وکیل</h1>
+  <div class="tag" id="appTag">عام قانونی مسائل کی آسان اردو رہنمائی — قدم بہ قدم</div>
+  <div class="lang-toggle" role="group" aria-label="Language / زبان">
+    <button type="button" id="langUr" class="active">اردو</button>
+    <button type="button" id="langEn">English</button>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="disclaimer" id="disclaimerBox" role="note"></div>
+
+  <section class="card cats-card">
+    <h2 id="pickTitle"></h2>
+    <p class="sub" id="pickSub"></p>
+    <div class="cats" id="catGrid"></div>
+  </section>
+
+  <section class="card detail" id="detailCard" aria-live="polite"></section>
+
+  <section class="card">
+    <h2 id="generalTitle"></h2>
+    <div id="generalBody"></div>
+  </section>
+
+</div>
+<footer id="footerText"></footer>
+
+<script>
+(function () {
+  "use strict";
+
+  // ------------------------------------------------------------------
+  // Content: general public guidance only. Every category carries the
+  // same structure in Urdu (primary) and English:
+  //   title, desc, intro, steps[], docs[] (checklist), where, tip
+  // ------------------------------------------------------------------
+  var CATEGORIES = [
+    {
+      id: "rent", icon: "🏠",
+      ur: {
+        title: "کرایہ داری کا تنازع",
+        desc: "کرایہ نہ ملنا، مکان خالی کروانا، یا مالک مکان کی زیادتی",
+        intro: "کرایہ داری کے معاملات میں سب سے مضبوط چیز تحریری کرایہ نامہ (رینٹ ایگریمنٹ) ہے۔ زبانی بات پر عدالت میں ثابت کرنا مشکل ہوتا ہے، اس لیے پہلا قدم ہمیشہ کاغذات اکٹھے کرنا ہے۔",
+        steps: [
+          "اپنا کرایہ نامہ غور سے پڑھیں — کرایہ، مدت، نوٹس کی شرط اور سیکیورٹی ڈپازٹ کی تفصیل دیکھیں۔",
+          "دوسرے فریق سے پہلے بات چیت اور مصالحت کی کوشش کریں؛ اکثر مسئلہ یہیں حل ہو جاتا ہے۔",
+          "بات نہ بنے تو تحریری نوٹس بھیجیں (رجسٹرڈ ڈاک / کورئیر سے) اور اس کی رسید سنبھال کر رکھیں۔ نوٹس میں مسئلہ اور مہلت واضح لکھیں۔",
+          "مہلت گزر جائے تو ضلعی عدالت میں رینٹ کنٹرولر کے پاس درخواست دائر کریں — کرایہ داری کے کیس عام طور پر یہی سنتے ہیں۔",
+          "عدالت میں کرایہ نامہ، کرایہ کی رسیدیں/بینک ریکارڈ اور نوٹس کی کاپی پیش کریں۔ سماعت کی تاریخوں پر باقاعدگی سے حاضر ہوں۔",
+          "کرایہ دار ہیں اور مالک زبردستی نکال رہا ہے تو خود مکان نہ چھوڑیں — قانوناً بے دخلی عدالت کے حکم سے ہوتی ہے؛ رینٹ کنٹرولر سے رجوع کریں۔"
+        ],
+        docs: [
+          "کرایہ نامہ (رینٹ ایگریمنٹ) — اصل اور کاپی",
+          "شناختی کارڈ (CNIC) کی کاپی",
+          "کرایہ کی رسیدیں یا بینک ٹرانسفر کا ریکارڈ",
+          "بھیجے گئے نوٹس کی کاپی اور ڈاک/کورئیر کی رسید",
+          "مکان کی ملکیت کے کاغذات (مالک مکان کے لیے)",
+          "بجلی/گیس کے بل یا دیگر متعلقہ ثبوت"
+        ],
+        where: "پہلے بات چیت، پھر تحریری نوٹس، اس کے بعد ضلعی عدالت (District Courts) میں رینٹ کنٹرولر۔ اپنے شہر کی ضلعی کچہری میں رینٹ کنٹرولر کی عدالت کا پتہ بار روم یا معلوماتی ڈیسک سے مل جاتا ہے۔",
+        tip: "آئندہ کے لیے: کرایہ ہمیشہ بینک ٹرانسفر یا رسید کے ساتھ دیں/لیں، اور کرایہ نامہ مقامی پولیس اسٹیشن/یونین کونسل میں رجسٹر کروانا بھی مفید رہتا ہے۔"
+      },
+      en: {
+        title: "Rent / Tenancy Dispute",
+        desc: "Unpaid rent, getting a house vacated, or landlord excesses",
+        intro: "In tenancy matters the strongest thing is a written rent agreement. Verbal arrangements are hard to prove in court, so the first step is always gathering your papers.",
+        steps: [
+          "Read your rent agreement carefully — rent amount, duration, notice period and security deposit terms.",
+          "First try talking and mediation with the other party; many disputes end here.",
+          "If that fails, send a written notice (registered post / courier) and keep the receipt. State the problem and a clear deadline.",
+          "After the deadline, file an application before the Rent Controller in the district courts — tenancy cases are normally heard there.",
+          "Present the rent agreement, rent receipts/bank record and the notice copy in court. Attend every hearing date.",
+          "If you are a tenant being forced out, do not vacate on your own — eviction legally requires a court order; approach the Rent Controller."
+        ],
+        docs: [
+          "Rent agreement — original and copy",
+          "CNIC copy",
+          "Rent receipts or bank transfer record",
+          "Copy of the notice sent, with postal/courier receipt",
+          "Property ownership papers (for the landlord)",
+          "Utility bills or other relevant proof"
+        ],
+        where: "First discussion, then a written notice, then the Rent Controller at your city's District Courts. Ask at the bar room or information desk in the district kachehri for the Rent Controller's court.",
+        tip: "For the future: always pay/receive rent by bank transfer or against a receipt, and registering the rent agreement with the local police station/union council also helps."
+      }
+    },
+    {
+      id: "cheque", icon: "🧾",
+      ur: {
+        title: "چیک باؤنس (ڈس آنر)",
+        desc: "چیک بینک سے واپس آ گیا — رقم کیسے وصول ہو؟",
+        intro: "چیک باؤنس ہونے پر دو راستے ہوتے ہیں: فوجداری کارروائی (FIR) اور دیوانی دعویٰ (رقم کی وصولی کا کیس)۔ دونوں میں بینک کا واپسی میمو (return memo) بنیادی ثبوت ہے، اسے ضائع نہ کریں۔",
+        steps: [
+          "بینک سے چیک واپسی کا میمو (dishonour/return memo) لیں جس پر وجہ درج ہو — مثلاً رقم ناکافی۔",
+          "چیک دینے والے کو تحریری قانونی نوٹس بھیجیں اور مناسب مہلت (عام طور پر 15 دن) دیں؛ نوٹس رجسٹرڈ ڈاک سے بھیجیں اور رسید رکھیں۔",
+          "رقم نہ ملے تو قریبی تھانے میں FIR کے لیے درخواست دیں — بے ایمانی سے چیک دینا تعزیراتِ پاکستان کی دفعہ 489-F کے تحت جرم ہے۔",
+          "ساتھ ہی رقم کی وصولی کے لیے سول عدالت میں سمری سوٹ (Order 37, CPC) بھی دائر کیا جا سکتا ہے، جو نسبتاً تیز کارروائی ہے۔",
+          "یہ ثابت کرنا اہم ہے کہ چیک کسی اصل لین دین/قرض کے بدلے دیا گیا تھا — معاہدہ، رسیدیں، پیغامات سنبھالیں۔",
+          "مقدمے سے پہلے وکیل سے مشورہ کر لیں کہ آپ کے معاملے میں کون سا راستہ (یا دونوں) بہتر ہے، اور فیس پہلے سے طے کریں۔"
+        ],
+        docs: [
+          "اصل چیک (باؤنس شدہ)",
+          "بینک کا واپسی میمو (return memo)",
+          "قانونی نوٹس کی کاپی اور ڈاک کی رسید",
+          "لین دین کا ثبوت — معاہدہ، رسید، کھاتہ، پیغامات",
+          "شناختی کارڈ (CNIC) کی کاپی",
+          "چیک دینے والے کا نام، پتہ اور شناختی تفصیل (اگر معلوم ہو)"
+        ],
+        where: "FIR کے لیے اپنے علاقے کا تھانہ (پولیس اسٹیشن)؛ رقم کی وصولی کے دعوے کے لیے ضلعی عدالت کی سول عدالت۔ قانونی نوٹس عموماً وکیل کے ذریعے بھیجا جاتا ہے۔",
+        tip: "چیک لیتے وقت دینے والے کے شناختی کارڈ کی کاپی اور لین دین کی تحریری رسید ضرور لیں — بعد میں یہی کاغذات کیس مضبوط کرتے ہیں۔"
+      },
+      en: {
+        title: "Cheque Bounce (Dishonour)",
+        desc: "A cheque was returned by the bank — how to recover the money?",
+        intro: "When a cheque bounces there are two routes: criminal proceedings (FIR) and a civil suit to recover the amount. In both, the bank's return memo is key evidence — do not lose it.",
+        steps: [
+          "Get the cheque return/dishonour memo from the bank stating the reason, e.g. insufficient funds.",
+          "Send a written legal notice to the cheque issuer giving a reasonable deadline (commonly 15 days); send it by registered post and keep the receipt.",
+          "If the money is not paid, apply for an FIR at the nearest police station — dishonestly issuing a cheque is an offence under Section 489-F of the Pakistan Penal Code.",
+          "In parallel, a summary suit (Order 37, CPC) can be filed in civil court to recover the amount; it is a comparatively faster procedure.",
+          "It matters to prove the cheque was given against a real transaction/loan — keep the agreement, receipts and messages safe.",
+          "Before filing, consult a lawyer on which route (or both) suits your case, and agree the fee in advance."
+        ],
+        docs: [
+          "Original (bounced) cheque",
+          "Bank return memo",
+          "Copy of the legal notice with postal receipt",
+          "Proof of the transaction — agreement, receipts, ledger, messages",
+          "CNIC copy",
+          "Cheque issuer's name, address and ID details (if known)"
+        ],
+        where: "Police station of your area for the FIR; civil court at the District Courts for the recovery suit. The legal notice is usually sent through a lawyer.",
+        tip: "When accepting a cheque, always take a copy of the issuer's CNIC and a written receipt of the transaction — these papers strengthen the case later."
+      }
+    },
+    {
+      id: "fir", icon: "🚔",
+      ur: {
+        title: "FIR درج کروانا",
+        desc: "جرم ہوا ہے — تھانے میں رپورٹ کیسے درج ہو؟",
+        intro: "FIR (فرسٹ انفارمیشن رپورٹ) فوجداری کارروائی کا پہلا قدم ہے۔ قابلِ دست اندازی جرم (cognizable offence) کی اطلاع ملنے پر پولیس FIR درج کرنے کی پابند ہے۔ درخواست ہمیشہ تحریری دیں اور اس کی رسید/کاپی لیں۔",
+        steps: [
+          "جس علاقے میں واقعہ ہوا، اسی تھانے جائیں۔ زخمی ہیں تو پہلے علاج اور میڈیکو لیگل سرٹیفکیٹ (MLC) بنوائیں۔",
+          "واقعہ کی تحریری درخواست لکھیں: تاریخ، وقت، جگہ، ملزمان کے نام (اگر معلوم ہوں)، اور جو کچھ ہوا — سچ اور ترتیب سے۔",
+          "درخواست جمع کروا کر اس پر تھانے کی مہر/دستخط اور ڈائری نمبر لیں۔ FIR درج ہو تو اس کی مصدقہ کاپی (نمبر سمیت) ضرور لیں۔",
+          "پولیس FIR درج کرنے سے انکار کرے تو پہلے SHO سے، پھر DSP/SP سے تحریری شکایت کریں۔",
+          "پھر بھی نہ ہو تو سیشن جج کے پاس دفعہ 22-A/22-B (ضابطہ فوجداری) کے تحت درخواست دی جا سکتی ہے — عدالت پولیس کو FIR درج کرنے کا حکم دے سکتی ہے۔",
+          "تفتیش میں تعاون کریں، گواہوں کے نام دیں، اور کیس کے تفتیشی افسر (IO) کا نام و نمبر نوٹ کر لیں۔"
+        ],
+        docs: [
+          "واقعہ کی تحریری درخواست (دو کاپیاں)",
+          "شناختی کارڈ (CNIC) کی کاپی",
+          "میڈیکو لیگل سرٹیفکیٹ (اگر زخمی ہوئے ہوں)",
+          "ثبوت — تصاویر، ویڈیو، پیغامات، رسیدیں جو بھی ہوں",
+          "گواہوں کے نام اور رابطہ نمبر"
+        ],
+        where: "واقعے کے علاقے کا تھانہ۔ انکار کی صورت میں DSP/SP دفتر، اور آخر میں سیشن عدالت (22-A/22-B درخواست)۔ ہنگامی صورت میں 15 پر کال کریں۔",
+        tip: "درخواست میں جھوٹ یا بڑھا چڑھا کر بات نہ لکھیں — بعد میں بیان بدلنے سے آپ کا اپنا کیس کمزور ہوتا ہے۔ جو ہوا، وہی لکھیں۔"
+      },
+      en: {
+        title: "Registering an FIR",
+        desc: "A crime has happened — how to report it at the police station?",
+        intro: "An FIR (First Information Report) is the first step of criminal proceedings. On receiving information of a cognizable offence, the police are bound to register an FIR. Always apply in writing and take a receipt/copy.",
+        steps: [
+          "Go to the police station of the area where the incident happened. If injured, get treatment and a medico-legal certificate (MLC) first.",
+          "Write an application: date, time, place, names of the accused (if known), and what happened — truthfully and in order.",
+          "Submit it and get the station stamp/signature and diary number on your copy. Once the FIR is registered, take its attested copy with the FIR number.",
+          "If the police refuse, complain in writing first to the SHO, then to the DSP/SP.",
+          "If still refused, an application under Sections 22-A/22-B CrPC can be filed before the Sessions Judge — the court can order the police to register the FIR.",
+          "Cooperate with the investigation, name your witnesses, and note the investigating officer's (IO) name and number."
+        ],
+        docs: [
+          "Written application of the incident (two copies)",
+          "CNIC copy",
+          "Medico-legal certificate (if injured)",
+          "Evidence — photos, video, messages, receipts, whatever exists",
+          "Witness names and contact numbers"
+        ],
+        where: "The police station of the area of occurrence. On refusal: DSP/SP office, and finally the Sessions Court (22-A/22-B application). In an emergency, call 15.",
+        tip: "Do not exaggerate or add false details in the application — changing your statement later weakens your own case. Write only what actually happened."
+      }
+    },
+    {
+      id: "family", icon: "👨‍👩‍👧",
+      ur: {
+        title: "خاندانی معاملات — خلع / نان نفقہ",
+        desc: "خلع، طلاق کی تصدیق، بچوں کا خرچہ اور تحویل",
+        intro: "خاندانی معاملات میں دو جگہیں اہم ہیں: فیملی کورٹ (خلع، نان نفقہ، بچوں کی تحویل) اور یونین کونسل (طلاق کی تصدیق کا سرٹیفکیٹ)۔ یہ حساس معاملات ہیں — کوشش کریں کہ بچوں کے مفاد کو سب سے آگے رکھیں۔",
+        steps: [
+          "خلع کے لیے فیملی کورٹ میں دعویٰ دائر ہوتا ہے۔ عدالت پہلے مصالحت کی کوشش کرتی ہے؛ نہ بنے تو خلع کی ڈگری جاری ہوتی ہے۔",
+          "خلع/طلاق کی ڈگری کے بعد یونین کونسل میں نوٹس دیا جاتا ہے، جہاں سے طلاق مؤثر ہونے کا سرٹیفکیٹ (Effectiveness of Divorce Certificate) ملتا ہے — یہ کاغذ آئندہ ہر جگہ مانگا جاتا ہے۔",
+          "بیوی اور بچوں کے نان نفقے (maintenance) کے لیے فیملی کورٹ میں الگ دعویٰ ہوتا ہے؛ عدالت شوہر کی آمدنی دیکھ کر ماہانہ خرچہ مقرر کرتی ہے۔",
+          "بچوں کی تحویل (custody) کا فیصلہ بچے کی بہتری (welfare of the minor) دیکھ کر ہوتا ہے؛ ملاقات (visitation) کا حق بھی عدالت سے لیا جا سکتا ہے۔",
+          "حق مہر اور جہیز کے سامان کی واپسی کا دعویٰ بھی فیملی کورٹ میں ہوتا ہے — نکاح نامے میں درج مہر اہم ثبوت ہے۔",
+          "تشدد یا گھر سے نکالے جانے کی صورت میں فوری طور پر پولیس (15) اور قریبی تھانے سے رجوع کریں؛ تحفظ کے لیے عدالت سے بھی حکم لیا جا سکتا ہے۔"
+        ],
+        docs: [
+          "نکاح نامہ — اصل اور کاپی",
+          "شناختی کارڈ (CNIC) کی کاپی",
+          "بچوں کے ب فارم / پیدائش سرٹیفکیٹ",
+          "شوہر کی آمدنی کا کوئی ثبوت (اگر معلوم ہو)",
+          "جہیز کے سامان کی فہرست/رسیدیں (اگر دعویٰ ہو)",
+          "پہلے سے کوئی عدالتی حکم یا یونین کونسل کا کاغذ ہو تو وہ بھی"
+        ],
+        where: "خلع، نان نفقہ اور تحویل کے لیے ضلعی عدالتوں میں فیملی کورٹ؛ طلاق کی تصدیق کے سرٹیفکیٹ کے لیے اپنی یونین کونسل۔",
+        tip: "ہر کاغذ کی کاپیاں الگ فائل میں رکھیں، اور بچوں سے متعلق بات چیت تحریری (پیغام/خط) میں رکھنا بعد میں کام آتا ہے۔"
+      },
+      en: {
+        title: "Family Matters — Khula / Maintenance",
+        desc: "Khula, divorce confirmation, children's expenses and custody",
+        intro: "Two places matter in family cases: the Family Court (khula, maintenance, child custody) and the Union Council (divorce effectiveness certificate). These are sensitive matters — try to keep the children's welfare first.",
+        steps: [
+          "Khula is filed as a suit in the Family Court. The court first attempts reconciliation; if it fails, a khula decree is issued.",
+          "After the khula/divorce decree, notice is given to the Union Council, which issues the Effectiveness of Divorce Certificate — this document is asked for everywhere later.",
+          "Maintenance for wife and children is claimed through a separate suit in Family Court; the court fixes a monthly amount based on the husband's income.",
+          "Child custody is decided on the welfare of the minor; visitation rights can also be obtained from the court.",
+          "Claims for dower (haq mehr) and return of dowry articles also go to the Family Court — the mehr recorded in the nikah nama is key evidence.",
+          "In case of violence or being turned out of the home, immediately contact police (15) and the nearest police station; protective orders can also be sought from court."
+        ],
+        docs: [
+          "Nikah nama — original and copy",
+          "CNIC copy",
+          "Children's B-forms / birth certificates",
+          "Any proof of the husband's income (if known)",
+          "List/receipts of dowry articles (if claiming)",
+          "Any earlier court order or Union Council paper, if it exists"
+        ],
+        where: "Family Court at the District Courts for khula, maintenance and custody; your Union Council for the divorce effectiveness certificate.",
+        tip: "Keep copies of every document in a separate file, and keep communication about the children in writing (messages/letters) — it helps later."
+      }
+    },
+    {
+      id: "property", icon: "🌾",
+      ur: {
+        title: "زمین / جائیداد کا تنازع",
+        desc: "قابضہ، فرد/رجسٹری کے مسائل، حد بندی",
+        intro: "زمین کے معاملات میں ریکارڈ ہی سب کچھ ہے: فردِ ملکیت، رجسٹری اور انتقال۔ جس کے نام ریکارڈ درست ہو، اس کا مقدمہ مضبوط ہوتا ہے۔ پہلے اپنا ریکارڈ تازہ کروائیں، پھر قدم اٹھائیں۔",
+        steps: [
+          "اپنی زمین/پلاٹ کی تازہ فردِ ملکیت نکلوائیں (اراضی ریکارڈ سینٹر / پٹواری سے) اور دیکھیں کہ ریکارڈ میں نام اور رقبہ درست ہے۔",
+          "خریداری سے پہلے ہمیشہ فرد، رجسٹری اور انتقال کی تصدیق کریں؛ صرف زبانی سودا یا سٹامپ پیپر پر بھروسا نہ کریں۔",
+          "کسی نے ناجائز قبضہ کر لیا ہو تو پہلے تھانے میں تحریری درخواست دیں؛ قبضہ گروپ کی صورت میں پولیس کارروائی کر سکتی ہے۔",
+          "ملکیت/قبضے کا اصل تنازع سول عدالت میں جاتا ہے — وہاں سے حکمِ امتناعی (stay/injunction) بھی لیا جا سکتا ہے تاکہ دوسرا فریق تعمیر یا فروخت نہ کر سکے۔",
+          "حد بندی (demarcation) کا مسئلہ ہو تو محکمہ مال (تحصیل دار/قانون گو) سے حد بندی کی درخواست دیں۔",
+          "ریکارڈ میں غلطی ہو تو درستگی کے لیے متعلقہ محکمہ مال کے افسر اور ضرورت پڑے تو عدالت سے رجوع کریں۔"
+        ],
+        docs: [
+          "فردِ ملکیت (تازہ)",
+          "رجسٹری / انتقال کی کاپی",
+          "عکس شجرہ (نقشہ) — اگر دستیاب ہو",
+          "شناختی کارڈ (CNIC) کی کاپی",
+          "خریداری کے معاہدے/رسیدیں",
+          "قبضے یا تنازع سے متعلق تصاویر اور گواہوں کے نام"
+        ],
+        where: "ریکارڈ کے لیے اراضی ریکارڈ سینٹر/پٹواری اور تحصیل دفتر؛ ناجائز قبضے پر تھانہ؛ ملکیت کے تنازع اور اسٹے کے لیے سول عدالت (ضلعی عدالت)۔",
+        tip: "زمین خریدتے وقت بیچنے والے کی فرد خود اراضی ریکارڈ سینٹر سے نکلوا کر تصدیق کریں — دھوکے کے زیادہ تر کیس یہیں پکڑے جاتے ہیں۔"
+      },
+      en: {
+        title: "Land / Property Dispute",
+        desc: "Illegal occupation, fard/registry problems, boundaries",
+        intro: "In land matters the record is everything: fard-e-malkiat (ownership record), registry and mutation (intiqal). Whoever has a correct record has the stronger case. Refresh your record first, then act.",
+        steps: [
+          "Get a fresh fard-e-malkiat for your land/plot (from the Arazi Record Centre / patwari) and check that name and area are correct in the record.",
+          "Before buying, always verify the fard, registry and mutation; never rely only on a verbal deal or stamp paper.",
+          "If someone has illegally occupied your land, first file a written application at the police station; police can act against land-grabbing.",
+          "The actual ownership/possession dispute goes to civil court — a stay/injunction can also be obtained so the other party cannot build or sell meanwhile.",
+          "For a boundary (demarcation) issue, apply to the revenue department (tehsildar/qanungo) for demarcation.",
+          "If there is an error in the record, approach the relevant revenue officer for correction, and the court if needed."
+        ],
+        docs: [
+          "Fard-e-malkiat (fresh)",
+          "Registry / mutation copy",
+          "Aks shajra (map) — if available",
+          "CNIC copy",
+          "Purchase agreement/receipts",
+          "Photos relating to occupation/dispute and witness names"
+        ],
+        where: "Arazi Record Centre/patwari and tehsil office for records; police station for illegal occupation; civil court (District Courts) for ownership disputes and stay orders.",
+        tip: "When buying land, get the seller's fard verified yourself at the Arazi Record Centre — most fraud cases are caught right there."
+      }
+    }
+  ];
+
+  var STRINGS = {
+    ur: {
+      title: "AI وکیل",
+      tag: "عام قانونی مسائل کی آسان اردو رہنمائی — قدم بہ قدم",
+      disclaimer: "<b>اہم اطلاع:</b> یہ صرف عمومی رہنمائی (rehnumai) ہے، قانونی مشورہ (legal advice) نہیں۔ ہر کیس کے حقائق مختلف ہوتے ہیں اور قانون و طریقہ کار صوبے اور وقت کے ساتھ بدل سکتے ہیں۔ کوئی قدم اٹھانے سے پہلے مستند وکیل سے مشورہ ضرور کریں۔ یہ ڈیمو ایپ ہے — کوئی ڈیٹا کہیں بھیجا نہیں جاتا۔",
+      pickTitle: "اپنا مسئلہ منتخب کریں",
+      pickSub: "نیچے دی گئی اقسام میں سے ایک چنیں — قدم بہ قدم رہنمائی، ضروری دستاویزات اور کہاں جانا ہے، سب ملے گا۔",
+      stepsTitle: "قدم بہ قدم — کیا کریں",
+      docsTitle: "ضروری دستاویزات (چیک لسٹ)",
+      docsSub: "جو دستاویز تیار ہو جائے، اس پر نشان لگا دیں۔",
+      whereTitle: "کہاں جائیں؟",
+      tipTitle: "مفید مشورہ",
+      ready: function (done, total) { return done + " / " + total + " دستاویزات تیار"; },
+      printBtn: "🖨️ یہ رہنمائی پرنٹ کریں",
+      generalTitle: "عام مفید باتیں",
+      generalBody: "<ul>" +
+        "<li><b>وکیل کی فیس پہلے طے کریں</b> — تحریری طور پر، تاکہ بعد میں اختلاف نہ ہو۔</li>" +
+        "<li><b>مفت قانونی مدد:</b> ضلعی بار ایسوسی ایشن اور قانونی امداد کے ادارے مستحق افراد کو مفت وکیل فراہم کرتے ہیں — ضلعی کچہری میں معلوم کریں۔</li>" +
+        "<li><b>ہر کاغذ کی کاپی رکھیں</b> — اصل دستاویز کسی کو نہ دیں، ہمیشہ کاپی دیں اور رسید لیں۔</li>" +
+        "<li><b>تاریخیں نوٹ کریں</b> — عدالت کی پیشی، نوٹس کی مہلت، اپیل کی مدت؛ وقت گزر جائے تو حق ختم ہو سکتا ہے۔</li>" +
+        "<li><b>ہنگامی نمبر:</b> پولیس 15 — جان و مال کو فوری خطرہ ہو تو پہلے کال کریں، کاغذات بعد میں۔</li>" +
+        "</ul>",
+      footer: "AI وکیل — ڈیمو۔ یہ رہنمائی عمومی معلومات کے لیے ہے، قانونی مشورہ نہیں۔"
+    },
+    en: {
+      title: "AI Wakeel",
+      tag: "Simple step-by-step guidance for common legal problems in Pakistan",
+      disclaimer: "<b>Important:</b> This is general guidance (rehnumai) only, <b>not legal advice</b>. Every case has different facts, and law and procedure can vary by province and change over time. Always consult a qualified lawyer before taking any step. This is a demo app — no data is sent anywhere.",
+      pickTitle: "Choose your issue",
+      pickSub: "Pick a category below — you will get step-by-step guidance, the documents needed, and where to go.",
+      stepsTitle: "Step by step — what to do",
+      docsTitle: "Documents needed (checklist)",
+      docsSub: "Tick each document as you get it ready.",
+      whereTitle: "Where to go?",
+      tipTitle: "Useful tip",
+      ready: function (done, total) { return done + " / " + total + " documents ready"; },
+      printBtn: "🖨️ Print this guidance",
+      generalTitle: "General useful points",
+      generalBody: "<ul>" +
+        "<li><b>Agree the lawyer's fee in advance</b> — in writing, to avoid disputes later.</li>" +
+        "<li><b>Free legal aid:</b> district bar associations and legal-aid organisations provide free lawyers to deserving people — ask at the district kachehri.</li>" +
+        "<li><b>Keep copies of everything</b> — never hand over originals; give copies and take a receipt.</li>" +
+        "<li><b>Note the dates</b> — court hearings, notice deadlines, appeal periods; missing a deadline can end your right.</li>" +
+        "<li><b>Emergency:</b> Police 15 — if life or property is in immediate danger, call first, paperwork later.</li>" +
+        "</ul>",
+      footer: "AI Wakeel — demo. This guidance is general information, not legal advice."
+    }
+  };
+
+  var lang = "ur";
+  var selectedId = null;
+  var checked = {}; // "catId:index" -> true
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function renderStatic() {
+    var t = STRINGS[lang];
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ur" ? "rtl" : "ltr";
+    $("appTitle").textContent = t.title;
+    $("appTag").textContent = t.tag;
+    $("disclaimerBox").innerHTML = t.disclaimer;
+    $("pickTitle").textContent = t.pickTitle;
+    $("pickSub").textContent = t.pickSub;
+    $("generalTitle").textContent = t.generalTitle;
+    $("generalBody").innerHTML = t.generalBody;
+    $("footerText").textContent = t.footer;
+    $("langUr").classList.toggle("active", lang === "ur");
+    $("langEn").classList.toggle("active", lang === "en");
+  }
+
+  function renderCats() {
+    $("catGrid").innerHTML = CATEGORIES.map(function (c) {
+      var d = c[lang];
+      return '<button type="button" class="cat' + (c.id === selectedId ? " selected" : "") +
+        '" data-cat="' + c.id + '" aria-pressed="' + (c.id === selectedId) + '">' +
+        '<div class="icon">' + c.icon + "</div>" +
+        '<div class="title">' + esc(d.title) + "</div>" +
+        '<div class="desc">' + esc(d.desc) + "</div></button>";
+    }).join("");
+    Array.prototype.forEach.call($("catGrid").querySelectorAll("[data-cat]"), function (btn) {
+      btn.addEventListener("click", function () {
+        selectedId = btn.getAttribute("data-cat");
+        renderCats();
+        renderDetail();
+        $("detailCard").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+  }
+
+  function renderDetail() {
+    var card = $("detailCard");
+    var cat = null;
+    CATEGORIES.forEach(function (c) { if (c.id === selectedId) cat = c; });
+    if (!cat) { card.className = "card detail"; card.innerHTML = ""; return; }
+    var t = STRINGS[lang];
+    var d = cat[lang];
+
+    var stepsHtml = d.steps.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("");
+    var docsHtml = d.docs.map(function (doc, i) {
+      var key = cat.id + ":" + i;
+      var isChecked = !!checked[key];
+      return '<div class="check-item' + (isChecked ? " done" : "") + '">' +
+        '<input type="checkbox" id="doc-' + key + '" data-doc="' + key + '"' + (isChecked ? " checked" : "") + ">" +
+        '<label for="doc-' + key + '">' + esc(doc) + "</label></div>";
+    }).join("");
+
+    card.className = "card detail show";
+    card.innerHTML =
+      "<h2>" + cat.icon + " " + esc(d.title) + "</h2>" +
+      "<p>" + esc(d.intro) + "</p>" +
+      "<h3>" + esc(t.stepsTitle) + "</h3><ol>" + stepsHtml + "</ol>" +
+      "<h3>" + esc(t.docsTitle) + "</h3>" +
+      '<p class="sub">' + esc(t.docsSub) + "</p>" +
+      docsHtml +
+      '<div class="progress"><div id="docProgress"></div></div>' +
+      '<div id="docReady" style="font-size:.9rem;color:var(--muted)"></div>' +
+      "<h3>" + esc(t.whereTitle) + "</h3>" +
+      '<div class="where">' + esc(d.where) + "</div>" +
+      '<div class="tip"><b>' + esc(t.tipTitle) + ":</b> " + esc(d.tip) + "</div>" +
+      '<div class="actions"><button type="button" class="btn btn-navy" id="printBtn">' + esc(t.printBtn) + "</button></div>";
+
+    function updateProgress() {
+      var done = d.docs.filter(function (_, i) { return checked[cat.id + ":" + i]; }).length;
+      $("docProgress").style.width = (d.docs.length ? Math.round(done * 100 / d.docs.length) : 0) + "%";
+      $("docReady").textContent = t.ready(done, d.docs.length);
+    }
+    Array.prototype.forEach.call(card.querySelectorAll("[data-doc]"), function (box) {
+      box.addEventListener("change", function () {
+        checked[box.getAttribute("data-doc")] = box.checked;
+        box.parentNode.classList.toggle("done", box.checked);
+        updateProgress();
+      });
+    });
+    updateProgress();
+    $("printBtn").addEventListener("click", function () { window.print(); });
+  }
+
+  function setLang(next) {
+    lang = next;
+    renderStatic();
+    renderCats();
+    renderDetail();
+  }
+  $("langUr").addEventListener("click", function () { setLang("ur"); });
+  $("langEn").addEventListener("click", function () { setLang("en"); });
+
+  renderStatic();
+  renderCats();
+})();
+</script>
+</body>
+</html>
